@@ -1,0 +1,35 @@
+---
+import '@fontsource/barlow-semi-condensed/600.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '../styles/global.css';
+import { site, categories } from '../lib/site.js';
+
+const { title, description = site.tagline } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+  ...Object.entries(categories).map(([slug, label]) => [`/category/${slug}/`, label]),
+  ['/about/', 'About'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title ? `${title} | ${site.name}` : site.name}</title>
+  </head>
+  <body>
+    <header class="wrap masthead">
+      <a class="brand" href="/">{site.name}</a>
+      <nav>
+        {links.map(([href, label]) => (
+          <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main class="wrap"><slot /></main>
+    <footer class="wrap"><a href={site.github}>GitHub</a></footer>
+  </body>
+</html>

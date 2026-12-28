@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Model from '../../components/Model.astro';
+import { categories } from '../../lib/site.js';
+import { getPosts, formatDate } from '../../lib/posts.js';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { title, summary, date, category, tools, cover, model } = post.data;
+const { Content } = await render(post);
+---
+<Base title={title} description={summary}>
+  <article>
+    <h1>{title}</h1>
+    <p class="lede">{summary}</p>
+    <dl class="titleblock">
+      <div><dt>Type</dt><dd>{categories[category]}</dd></div>
+      <div><dt>Date</dt><dd>{formatDate(date)}</dd></div>
+      {tools.length > 0 && <div class="wide"><dt>Made with</dt><dd>{tools.join(', ')}</dd></div>}
+    </dl>
+    {model && <Model src={model} alt={`3D model for ${title}`} />}
+    {cover && <Image class="cover" src={cover} alt="" width={1200} />}
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

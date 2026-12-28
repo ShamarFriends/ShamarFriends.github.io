@@ -1,0 +1,10 @@
+---
+const { src, alt } = Astro.props;
+---
+<figure class="model">
+  <model-viewer src={src} alt={alt} camera-controls touch-action="pan-y" camera-orbit="30deg 60deg auto" shadow-intensity="0.6"></model-viewer>
+  <figcaption>Drag to rotate, scroll to zoom.</figcaption>
+</figure>
+<script>
+  import '@google/model-viewer';
+</script>

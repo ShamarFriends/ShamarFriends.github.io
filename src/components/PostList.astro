@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import { categories } from '../lib/site.js';
+import { formatDate } from '../lib/posts.js';
+const { posts } = Astro.props;
+---
+{posts.length === 0 ? (
+  <p>Nothing here yet. Add a Markdown file to <code>src/content/projects</code>.</p>
+) : (
+  <ul class="list">
+    {posts.map((p) => (
+      <li>
+        <a href={`/projects/${p.id}/`}>
+          <span class={p.data.cover ? "thumb" : "thumb empty"}>
+            {p.data.cover && <Image src={p.data.cover} alt="" width={320} />}
+          </span>
+          <span>
+            <strong>{p.data.title}</strong>
+            <span>{p.data.summary}</span>
+          </span>
+          <span class="meta">
+            <span>{categories[p.data.category]}</span>
+            <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
