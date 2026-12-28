@@ -2,7 +2,7 @@
 export const site = {
   name: 'ShamarFriends',
   tagline: 'I design parts, build machines and run a home lab. This is where I write them up.',
-  github: 'https://github.com/JinxOG',
+  github: 'https://github.com/ShamarFriends',
 };
 
 export const categories = {
