@@ -22,7 +22,7 @@ Create a file in `src/content/projects/`, for example `robot-arm.md`:
 
     Write here.
 
-The three `sample-*.md` posts are placeholders. Delete them once you have your own.
+To add your text to a post, open its file in `src/content/projects/` and write below the marked line. An optional `summary:` line shows under the title.
 
 Your name and tagline are in `src/lib/site.js`. The About page is `src/pages/about.astro`.
 

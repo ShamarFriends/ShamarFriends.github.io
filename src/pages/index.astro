@@ -1,7 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Model from '../components/Model.astro';
 import PostList from '../components/PostList.astro';
+import me from '../assets/me.jpg';
 import { site } from '../lib/site.js';
 import { getPosts } from '../lib/posts.js';
 const posts = await getPosts();
@@ -9,7 +10,7 @@ const posts = await getPosts();
 <Base>
   <section class="hero">
     <h1>{site.tagline}</h1>
-    <Model src="/models/sample-gear.glb" alt="A 16-tooth spur gear" />
+    <Image class="portrait" src={me} alt="Portrait of me in the mountains" width={640} loading="eager" />
   </section>
   <h2>Latest write-ups</h2>
   <PostList posts={posts} />

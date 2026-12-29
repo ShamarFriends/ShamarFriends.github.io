@@ -9,7 +9,7 @@ const { title, description = site.tagline } = Astro.props;
 const path = Astro.url.pathname;
 const links = [
   ...Object.entries(categories).map(([slug, label]) => [`/category/${slug}/`, label]),
-  ['/about/', 'About'],
+  ['/about/', 'About me'],
 ];
 ---
 <!doctype html>
@@ -30,6 +30,5 @@ const links = [
       </nav>
     </header>
     <main class="wrap"><slot /></main>
-    <footer class="wrap"><a href={site.github}>GitHub</a></footer>
   </body>
 </html>

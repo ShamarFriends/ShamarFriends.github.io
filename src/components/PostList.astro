@@ -5,7 +5,7 @@ import { formatDate } from '../lib/posts.js';
 const { posts } = Astro.props;
 ---
 {posts.length === 0 ? (
-  <p>Nothing here yet. Add a Markdown file to <code>src/content/projects</code>.</p>
+  <p>Nothing posted here yet.</p>
 ) : (
   <ul class="list">
     {posts.map((p) => (
@@ -16,7 +16,7 @@ const { posts } = Astro.props;
           </span>
           <span>
             <strong>{p.data.title}</strong>
-            <span>{p.data.summary}</span>
+            {p.data.summary && <span>{p.data.summary}</span>}
           </span>
           <span class="meta">
             <span>{categories[p.data.category]}</span>

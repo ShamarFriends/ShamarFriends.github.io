@@ -16,7 +16,7 @@ const { Content } = await render(post);
 <Base title={title} description={summary}>
   <article>
     <h1>{title}</h1>
-    <p class="lede">{summary}</p>
+    {summary && <p class="lede">{summary}</p>}
     <dl class="titleblock">
       <div><dt>Type</dt><dd>{categories[category]}</dd></div>
       <div><dt>Date</dt><dd>{formatDate(date)}</dd></div>

@@ -7,9 +7,10 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      summary: z.string(),
+      summary: z.string().optional(),
       date: z.coerce.date(),
       category: z.enum(['projects', 'cad', 'homelab']),
+      also: z.array(z.enum(['projects', 'cad', 'homelab'])).default([]), // extra tabs to list it under
       tools: z.array(z.string()).default([]),
       cover: image().optional(),
       model: z.string().optional(), // e.g. /models/bracket.glb

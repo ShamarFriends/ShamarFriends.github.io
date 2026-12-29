@@ -1,10 +1,22 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import summit from '../assets/summit.jpg';
+import desert from '../assets/desert.jpg';
+import peak from '../assets/peak.jpg';
 ---
-<Base title="About">
-  <h1>About</h1>
+<Base title="About me">
+  <h1>About me</h1>
   <div class="prose">
-    <p>Replace this with a few lines about you: what you study or do, what you like building and how to reach you.</p>
-    <p>Edit this page in <code>src/pages/about.astro</code>.</p>
+    <p>I'm a 25-year-old engineering and IT enthusiast with a lot of hobbies, especially outdoors. I have a BA in manufacturing engineering and CIS, with an emphasis in cybersecurity. When I'm not tinkering with something, you can usually find me hiking, fishing or running.</p>
+    <p>My journey into technology started when I was just 15 and built my first 3D printer from a kit. From that point on, I was hooked on additive manufacturing and the idea of manufacturing at home. I spend a lot of my free time on it because I really care about the industry, and I believe it has a future in everyday life for many Americans.</p>
+    <p>I'm also heavily involved in the open source community, especially the Voron community, the Milo mill community and the wider world of high-performance hobbyist 3D printing.</p>
+    <p>I previously interned at Leach International, where I did a lot of reverse engineering and helped add FDM 3D printing lines so the engineers there could prototype designs more effectively. I really think I made an impact while I was there.</p>
+    <p>Going forward, I hope to work in a role that involves additive manufacturing, especially in research and development.</p>
+  </div>
+  <div class="photos">
+    <Image class="wide" src={summit} alt="Me on a rocky summit above a mountain range" width={1200} />
+    <Image src={desert} alt="Me on a hike above a desert valley with wind turbines" width={600} />
+    <Image src={peak} alt="Me on a mountain peak above a city" width={600} />
   </div>
 </Base>
