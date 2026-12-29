@@ -2,6 +2,7 @@
 title: "My home server"
 date: 2026-12-28
 category: homelab
+also: [projects]
 tools: ["Ubuntu Server", "Jellyfin", "Pi-hole"]
 thumb: ./server/thumb.png
 ---
