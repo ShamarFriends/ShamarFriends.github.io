@@ -3,7 +3,7 @@ title: "My home server"
 date: 2026-12-28
 category: homelab
 tools: ["Ubuntu Server", "Jellyfin", "Pi-hole"]
-cover: ./home-server.jpg
+thumb: ./server/thumb.png
 ---
 
 My home lab is really more of a server. Right now it's a Minecraft server and a personal NAS for myself.
@@ -19,6 +19,8 @@ I have automatic backups running. The primary drive keeps the recent backups, an
 ## The hardware, and the failing RAM
 
 The server is an old PC I got from my cousin. With current RAM prices, everything computer related is expensive, and one challenge with this machine was that its RAM was going bad. Certain bits weren't behaving properly, and we kept having consistent crashes.
+
+![My server, a black and purple PC tower with a network switch on top](./server/photo.jpg)
 
 Funny enough, my operating systems class covered how RAM works and how to get around a problem like this by partitioning off parts of it. I ran a thorough RAM test, found out which section was failing and partitioned it off. With 64 GB of RAM in there, I basically saved myself upwards of $400. I identified the problem, fixed it, and the server has been able to keep running and stay stable.
 

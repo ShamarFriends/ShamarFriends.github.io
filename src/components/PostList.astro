@@ -11,8 +11,8 @@ const { posts } = Astro.props;
     {posts.map((p) => (
       <li>
         <a href={`/projects/${p.id}/`}>
-          <span class={p.data.cover ? "thumb" : "thumb empty"}>
-            {p.data.cover && <Image src={p.data.cover} alt="" width={320} />}
+          <span class={(p.data.thumb ?? p.data.cover) ? "thumb" : "thumb empty"}>
+            {(p.data.thumb ?? p.data.cover) && <Image src={p.data.thumb ?? p.data.cover} alt="" width={320} />}
           </span>
           <span>
             <strong>{p.data.title}</strong>

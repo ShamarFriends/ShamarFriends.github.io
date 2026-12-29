@@ -13,6 +13,7 @@ const projects = defineCollection({
       also: z.array(z.enum(['projects', 'cad', 'homelab'])).default([]), // extra tabs to list it under
       tools: z.array(z.string()).default([]),
       cover: image().optional(),
+      thumb: image().optional(), // list picture, if it should differ from the cover
       model: z.string().optional(), // e.g. /models/bracket.glb
       draft: z.boolean().default(false),
     }),
