@@ -60,3 +60,7 @@ pre { overflow-x: auto; padding: 1rem; font-size: .9rem; }
 .photos .wide { grid-column: 1 / -1; }
 .prose img { display: block; max-width: 100%; max-height: 30rem; width: auto; height: auto; margin: 1.5rem auto; background: var(--paper); border: 1px solid var(--line); }
 .prose img.logo { width: 6rem; height: 6rem; object-fit: contain; border: 0; background: none; }
+.job { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin: 1.5rem 0; padding: 1.25rem 0; border-block: 1px solid var(--ink); }
+.prose .job img { margin: 0; border: 0; background: none; }
+.job h2 { margin: 0; }
+.job p { margin: .25rem 0 0; color: var(--muted); }

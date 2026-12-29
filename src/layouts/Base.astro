@@ -9,6 +9,7 @@ const { title, description = site.tagline } = Astro.props;
 const path = Astro.url.pathname;
 const links = [
   ...Object.entries(categories).map(([slug, label]) => [`/category/${slug}/`, label]),
+  ['/experience/', 'Experience'],
   ['/about/', 'About me'],
 ];
 ---
